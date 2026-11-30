@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Juan Martín · Six Real Cases">
+<meta property="og:description" content="Juan Martín Beines Furcada · #1 SE US Commercial (DevRev 2025) · AI agents architect · Buenos Aires">
+<meta property="og:type" content="website">
+<title>Juan Martín · Six Real Cases</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --g900:#08100f;--g700:#122723;--g600:#1b3530;--g400:#627367;--g300:#bfccbe;--g200:#e0e5da;--g100:#f1f5ed;
+  --lime:#bbff99;--green:#00cc44;--dgreen:#004d20;--sand:#faf6e1;--paper:#f7f6f5;--white:#fff;
+  --ink:#1a1a1a;--gray4:#665e5c;--gray7:#383536;--orange:#ff7a45;--blue:#3377ff;--lblue:#99ccff;
+  --line:rgba(26,26,26,.12);--line-d:rgba(255,255,255,.14);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:760px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+.k{font:500 12px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+
+.banner{background:var(--lime);color:var(--g900);font-size:14px;text-align:center;padding-block:9px;line-height:1.4}
+.hero{background:var(--g700);color:var(--white);padding-block:72px 64px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-200px;top:-240px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(187,255,153,.16),rgba(187,255,153,0) 65%);pointer-events:none}
+.hero .k{color:var(--g300);display:flex;gap:10px;align-items:center}
+.hero .k i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.04;margin-top:20px;max-width:900px}
+.hero h1 em{color:var(--lime)}
+.hero .intro{font-size:18.5px;color:var(--g200);margin-top:22px;max-width:640px}
+.toc{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:44px;position:relative}
+.toc a{text-decoration:none;border:1px solid var(--line-d);border-radius:12px;padding:14px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;min-width:0}
+.toc a:hover{border-color:var(--lime)}
+.toc b{font:400 26px/1 var(--serif);color:var(--lime)}
+.toc span{font-size:13.5px;color:var(--g200);line-height:1.3}
+@media(max-width:900px){.toc{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.toc{grid-template-columns:repeat(2,1fr)}}
+
+.case{padding-block:72px;border-bottom:1px solid var(--line)}
+.case:nth-of-type(even){background:var(--white)}
+.case-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.case-grid>*{min-width:0}
+@media(max-width:880px){.case-grid{grid-template-columns:1fr;gap:28px}.case{padding-block:52px}}
+.num{display:flex;align-items:center;gap:12px;color:var(--g400)}
+.num b{width:34px;height:34px;border-radius:50%;background:var(--g700);color:var(--lime);display:grid;place-items:center;font:500 15px/1 var(--sans)}
+.case h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin-top:16px}
+.case h2 em{color:var(--g400)}
+.case .who{margin-top:10px;font:500 13px/1.3 var(--mono);color:var(--dgreen)}
+.case .story{margin-top:18px;color:var(--gray7);max-width:520px;display:grid;gap:12px}
+.case .story b{color:var(--ink);font-weight:600}
+.panel{background:var(--g700);color:var(--white);border-radius:18px;padding:28px;box-shadow:0 30px 60px -40px rgba(18,39,35,.55)}
+.panel .k{color:var(--g300)}
+.sand{background:var(--sand);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.sand .k{color:var(--g400)}
+
+/* 1 timeline */
+.tl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:30px 1fr;gap:14px;padding-bottom:18px;position:relative}
+.tl li:before{content:"";position:absolute;left:14px;top:28px;bottom:0;width:2px;background:var(--line-d)}
+.tl li:last-child{padding-bottom:0}.tl li:last-child:before{display:none}
+.tl i{width:30px;height:30px;border-radius:50%;border:2px solid var(--g400);display:grid;place-items:center;font:600 12px/1 var(--sans);font-style:normal;color:var(--g300);background:var(--g700);position:relative}
+.tl li.hot i{background:var(--lime);border-color:var(--lime);color:var(--g900)}
+.tl strong{display:block;font:500 17px/1.25 var(--serif)}
+.tl span{font-size:14px;color:var(--g300)}
+.share{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-d)}
+.share .bar{display:flex;height:12px;border-radius:12px;overflow:hidden;margin-top:10px;background:rgba(255,255,255,.08)}
+.share .bar b{width:30%;background:var(--lime)}
+.share .bar u{flex:1;background:var(--g400);opacity:.5}
+.share .cap{display:flex;justify-content:space-between;font-size:13px;color:var(--g300);margin-top:8px;gap:12px}
+.share .cap b{color:var(--lime);font-weight:500}
+
+/* 2 race */
+.race{display:grid;gap:14px;margin-top:18px}
+.lane{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;font-size:14px}
+.lane .track{height:30px;border-radius:30px;background:rgba(26,26,26,.06);position:relative;overflow:hidden}
+.lane .fill{position:absolute;inset:0 auto 0 0;border-radius:30px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font:500 12px/1 var(--sans)}
+.lane.us .fill{width:100%;background:var(--g700);color:var(--lime)}
+.lane.p .fill{width:62%;background:var(--g300);color:var(--g700)}
+.lane.s .fill{width:48%;background:var(--g200);color:var(--g700)}
+.pivot{margin-top:22px;display:grid;grid-template-columns:1fr 34px 1fr;gap:8px;align-items:stretch}
+.pivot>div{border-radius:12px;padding:14px;font-size:14px;line-height:1.4;min-width:0}
+.pivot .from{background:rgba(26,26,26,.05);color:var(--gray4)}
+.pivot .to{background:var(--g700);color:var(--white)}
+.pivot .to .k{color:var(--lime)}
+.pivot .arrow{display:grid;place-items:center;font-size:22px;color:var(--g400)}
+.deal{margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;padding-top:18px;border-top:1px solid var(--line)}
+.deal b{font:400 clamp(44px,6vw,64px)/1 var(--serif);color:var(--g700)}
+.deal span{font-size:15px;color:var(--gray4)}
+@media(max-width:480px){.lane{grid-template-columns:1fr;gap:6px}.pivot{grid-template-columns:1fr}.pivot .arrow{transform:rotate(90deg);height:24px}}
+
+/* 3 build */
+.build{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.build>div{border-radius:12px;padding:16px;background:rgba(255,255,255,.05);border:1px solid var(--line-d);min-width:0}
+.build b{display:block;font:400 40px/1 var(--serif);color:var(--lime)}
+.build span{font-size:13.5px;color:var(--g300)}
+.flow{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-d)}
+.flowrow{display:grid;grid-template-columns:1fr 30px 1.3fr;gap:8px;align-items:center;margin-top:12px}
+.flowrow>div{min-width:0}
+.ticket{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ticket i{width:18px;height:22px;border-radius:4px;background:var(--g300);display:inline-block}
+.ticket i.one{background:var(--lime)}
+.cluster{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-radius:10px;border:1px dashed var(--lime)}
+.cluster i{width:12px;height:15px;border-radius:3px;background:var(--lime);opacity:.85;display:inline-block}
+.flowrow .arrow{text-align:center;color:var(--g300)}
+.flowcap{display:grid;grid-template-columns:1fr 30px 1.3fr;gap:8px;font-size:13px;color:var(--g300);margin-top:8px}
+.flowcap b{color:var(--white);font-weight:500;display:block}
+
+/* 4 agents */
+.agents{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.agent{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;gap:10px;align-items:center;font-size:14.5px;line-height:1.3;min-width:0}
+.agent svg{flex:none}
+.stack{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stack>div{border-radius:12px;padding:14px;background:var(--g700);color:var(--white);min-width:0}
+.stack .k{color:var(--lime)}
+.stack p{font-size:14px;margin-top:6px;color:var(--g200);line-height:1.4}
+@media(max-width:560px){.agents{grid-template-columns:1fr}.stack{grid-template-columns:1fr}}
+
+/* 5 travel */
+.map{width:100%;height:auto;display:block;margin-top:12px}
+.trips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.trips>div{border-radius:12px;padding:13px;background:rgba(255,255,255,.05);border:1px solid var(--line-d);font-size:14px;line-height:1.35;min-width:0}
+.trips .k{color:var(--lime);display:block;margin-bottom:6px}
+.travelstats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-d)}
+.travelstats b{font:400 34px/1 var(--serif);color:var(--lime);display:block}
+.travelstats span{font-size:13px;color:var(--g300)}
+@media(max-width:560px){.trips{grid-template-columns:1fr}}
+
+/* 6 english */
+.meter{margin-top:16px}
+.meter .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.meter .row b{font-weight:600}
+.meter .bar{height:14px;border-radius:14px;background:var(--g700)}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.creds>div{border-radius:12px;padding:14px;background:var(--white);border:1px solid var(--line);min-width:0}
+.creds b{display:block;font:400 26px/1.05 var(--serif);color:var(--g700)}
+.creds span{font-size:13px;color:var(--gray4)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.modes span{font-size:13.5px;padding:6px 12px;border-radius:100px;background:var(--g100);border:1px solid var(--line)}
+@media(max-width:480px){.creds{grid-template-columns:1fr}}
+
+/* facts */
+.facts{background:var(--g700);color:var(--white);padding-block:64px}
+.facts h2{font-size:clamp(30px,4vw,44px)}
+.factgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.factgrid>div{border:1px solid var(--line-d);border-radius:14px;padding:18px;min-width:0;background:rgba(255,255,255,.04)}
+.factgrid .k{color:var(--g300)}
+.factgrid p{font:400 21px/1.2 var(--serif);margin-top:10px;overflow-wrap:anywhere}
+.factgrid small{display:block;font-size:13px;color:var(--g300);margin-top:6px}
+.factgrid a{color:var(--lime)}
+@media(max-width:900px){.factgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.factgrid{grid-template-columns:1fr}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 1.35em;border-radius:100px;border:2px solid var(--lime);font:500 15.5px/1 var(--sans);text-decoration:none;cursor:pointer;background:var(--lime);color:var(--g900)}
+.btn.o{background:transparent;color:var(--white);border-color:rgba(255,255,255,.5)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--lblue);outline-offset:3px}
+.foot{font-size:13px;color:var(--g300);margin-top:40px}
+.mail{user-select:all}
+</style>
+</head>
+<body>
+
+
+<div class="banner"><b>Six questions, six real cases.</b> Built in Solvd's look, because adapting fast is the job.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="k"><i></i>Juan Martín Beines Furcada · Forward Deployed Engineer, Agentic AI</div>
+    <h1>You asked about six areas. <em>Here is one real case for each.</em></h1>
+    <p class="intro">Customer relationships, commercial mindset, hands-on engineering, GenAI, travel and English. Each one is a story from my two years deploying AI agents for enterprise customers at DevRev.</p>
+    <nav class="toc" aria-label="Cases">
+      <a href="#c1"><b>01</b><span>Customer relationships</span></a>
+      <a href="#c2"><b>02</b><span>Commercial mindset</span></a>
+      <a href="#c3"><b>03</b><span>Hands-on engineering</span></a>
+      <a href="#c4"><b>04</b><span>GenAI / Agentic AI</span></a>
+      <a href="#c5"><b>05</b><span>International travel</span></a>
+      <a href="#c6"><b>06</b><span>English</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- 1 -->
+<section class="case" id="c1">
+  <div class="wrap case-grid">
+    <div>
+      <div class="num"><b>1</b><span class="k">Customer relationships</span></div>
+      <h2>They trusted the POC so much, <em>they asked for me in the implementation.</em></h2>
+      <div class="who">Fortbridge Capital · DevRev customer</div>
+      <div class="story">
+        <p>A small account compared with the rest of my market, but I closed it fast, through a proof of concept that got more complex than planned.</p>
+        <p>We solved it, and I gave them <b>more than they expected</b>. During the implementation they asked for me by name, so I covered about <b>30% of it</b> together with the account's CSM.</p>
+        <p>They are still an active customer, and are about to <b>renew with an upsell of 2 more agents</b>.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="k">How the account grew</div>
+      <ol class="tl">
+        <li><i>1</i><div><strong>Fast close</strong><span>Won through the proof of concept</span></div></li>
+        <li><i>2</i><div><strong>The POC got complex</strong><span>We solved it and went beyond what they asked</span></div></li>
+        <li class="hot"><i>3</i><div><strong>"We need Juan there"</strong><span>They asked for me during the implementation</span></div></li>
+        <li class="hot"><i>4</i><div><strong>Renewal + 2 more agents</strong><span>Active customer, upsell in progress</span></div></li>
+      </ol>
+      <div class="share">
+        <div class="k">Implementation I covered alongside the CSM</div>
+        <div class="bar" role="img" aria-label="About 30 percent"><b></b><u></u></div>
+        <div class="cap"><span><b>~30%</b> me</span><span>rest of the implementation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="case" id="c2">
+  <div class="wrap case-grid">
+    <div>
+      <div class="num"><b>2</b><span class="k">Commercial mindset</span></div>
+      <h2>I was winning the technical race. <em>One business meeting won the deal.</em></h2>
+      <div class="who">Sysdig · mid-market, US</div>
+      <div class="story">
+        <p>We competed against <b>Pylon</b> and <b>Salesforce Service Cloud</b>. Technically we were ahead, but near the end it was all commercial terms and Pylon was making its offer.</p>
+        <p>I realized I had lost my business consultant hat. In the next meeting I apologized for it and focused only on <b>their processes and growth goals</b>.</p>
+        <p>I showed how the platform fit those goals, like scaling and Enterprise Search, where we were strong and Pylon wasn't. <b>Value, not features.</b> After that one meeting I knew we had won.</p>
+      </div>
+    </div>
+    <div class="panel sand">
+      <div class="k">The race</div>
+      <div class="race" role="img" aria-label="DevRev won against Pylon and Salesforce Service Cloud">
+        <div class="lane us"><span><b>DevRev</b></span><div class="track"><div class="fill">won</div></div></div>
+        <div class="lane p"><span>Pylon</span><div class="track"><div class="fill"></div></div></div>
+        <div class="lane s"><span>Service Cloud</span><div class="track"><div class="fill"></div></div></div>
+      </div>
+      <div class="pivot">
+        <div class="from"><div class="k">Before</div>Technical lead: features, demos, a new agent built for them</div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="to"><div class="k">The pivot</div>One meeting on their business goals: growth, scale, Enterprise Search</div>
+      </div>
+      <div class="deal"><b>$1.05M</b><span>TCV · 3-year contract<br><strong style="color:var(--g700)">$350K ACV</strong></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="case" id="c3">
+  <div class="wrap case-grid">
+    <div>
+      <div class="num"><b>3</b><span class="k">Hands-on engineering</span></div>
+      <h2>An agent designed for one customer, <em>shipped to every customer.</em></h2>
+      <div class="who">Knowledge Base Management agent · DevRev</div>
+      <div class="story">
+        <p>From Sysdig's use cases I designed a new agent that <b>creates knowledge articles from resolved tickets</b>, and led it with the product team. They saw it live before signing.</p>
+        <p>We built it in a record <b>2.5 weeks</b>, and it went <b>GA for every DevRev customer worldwide</b>.</p>
+        <p>The hard part came after launch: within 2 weeks, requests poured in to adapt it. Some wanted articles from <b>clusters of tickets</b> by topic and category, a full troubleshooting guide instead of one resolution. Ordering all those secondary scenarios was the real challenge.</p>
+        <p>Product background helps here: I teach at ITBA, Argentina's leading technology and engineering university.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="build">
+        <div><b>2.5</b><span>weeks, design to production</span></div>
+        <div><b>GA</b><span>for all DevRev customers worldwide</span></div>
+      </div>
+      <div class="flow">
+        <div class="k">What customers asked for after launch</div>
+        <div class="flowrow" aria-hidden="true">
+          <div class="ticket"><i class="one"></i><span style="font-size:13px;color:var(--g300)">→ 1 article</span></div>
+          <div class="arrow">→</div>
+          <div class="cluster"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="flowcap">
+          <div><b>v1: one ticket</b>A resolution guide for one problem</div>
+          <div></div>
+          <div><b>Requested: ticket clusters</b>A troubleshooting guide by topic and category</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="case" id="c4">
+  <div class="wrap case-grid">
+    <div>
+      <div class="num"><b>4</b><span class="k">GenAI / Agentic AI</span></div>
+      <h2>Two years of <em>deploying agents for real customers.</em></h2>
+      <div class="who">Architect on the deals · DevRev</div>
+      <div class="story">
+        <p>For more than 2 years at DevRev, deploying AI agents was the whole job, across support, sales, engineering and business teams in industries like <b>banking and insurance</b>.</p>
+        <p>I was the architect on those deals, so <b>the design decisions were mine</b>.</p>
+        <p>The platform is model-agnostic; we mostly used <b>Anthropic and OpenAI</b> models. Every action, skill and behavior of an agent was tested with <b>bulk testing and agent evals</b>.</p>
+      </div>
+    </div>
+    <div class="panel sand">
+      <div class="k">Agents I deployed</div>
+      <div class="agents">
+        <div class="agent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#122723" stroke-width="1.8"><path d="M4 13a8 8 0 0116 0v4a2 2 0 01-2 2h-1v-6h3M4 13v4a2 2 0 002 2h1v-6H4"/></svg>Customer support</div>
+        <div class="agent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#122723" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Sales</div>
+        <div class="agent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#122723" stroke-width="1.8"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M13 5l-2 14"/></svg>Engineering</div>
+        <div class="agent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#122723" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>Customer service chatbots, banking &amp; insurance</div>
+        <div class="agent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#122723" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></svg>Internal support</div>
+        <div class="agent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#122723" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Enterprise Search, for C-levels and whole companies</div>
+      </div>
+      <div class="stack">
+        <div><span class="k">Role</span><p>Architect on the deal, owner of the design</p></div>
+        <div><span class="k">Models</span><p>Model-agnostic, mostly Anthropic and OpenAI</p></div>
+        <div><span class="k">Quality</span><p>Bulk testing and evals for every action and skill</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="case" id="c5">
+  <div class="wrap case-grid">
+    <div>
+      <div class="num"><b>5</b><span class="k">International travel</span></div>
+      <h2>Coast to coast, <em>wherever the customer is.</em></h2>
+      <div class="who">US customers · east and west coast</div>
+      <div class="story">
+        <p>DevRev has customers all over the US. I travelled to both coasts, about <b>5 times a year</b>, including for the SKO.</p>
+        <p>Trips went from <b>AI workshops</b> to design the solution with the customer, to <b>closing a deal at a baseball game</b>, to on-site visits to present an <b>upsell or a new capability</b>.</p>
+        <p><b>No restrictions on travel.</b></p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="k">Where I worked with customers</div>
+      <svg class="map" viewBox="0 0 400 210" role="img" aria-label="Trips from Buenos Aires to both US coasts">
+        <path d="M40 60 L95 40 L190 38 L260 42 L330 36 L360 58 L352 96 L330 128 L300 150 L250 152 L200 168 L150 150 L95 140 L55 118 Z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+        <path d="M80 90 Q 200 -10 340 80" fill="none" stroke="#bbff99" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <circle cx="80" cy="90" r="7" fill="#bbff99"/><circle cx="80" cy="90" r="14" fill="none" stroke="#bbff99" stroke-opacity=".4"/>
+        <circle cx="340" cy="80" r="7" fill="#bbff99"/><circle cx="340" cy="80" r="14" fill="none" stroke="#bbff99" stroke-opacity=".4"/>
+        <text x="80" y="122" text-anchor="middle" fill="#e0e5da" font-family="Inter Tight, Arial" font-size="13">West coast</text>
+        <text x="340" y="112" text-anchor="middle" fill="#e0e5da" font-family="Inter Tight, Arial" font-size="13">East coast</text>
+        <text x="200" y="198" text-anchor="middle" fill="#bfccbe" font-family="JetBrains Mono, monospace" font-size="11">from Buenos Aires · GMT-3</text>
+      </svg>
+      <div class="trips">
+        <div><span class="k">Design</span>AI workshops to shape the solution together</div>
+        <div><span class="k">Close</span>A deal closed at a baseball game</div>
+        <div><span class="k">Grow</span>On-site upsell and new capabilities</div>
+      </div>
+      <div class="travelstats">
+        <div><b>~5</b><span>trips a year</span></div>
+        <div><b>2</b><span>coasts</span></div>
+        <div><b>0</b><span>travel restrictions</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="case" id="c6">
+  <div class="wrap case-grid">
+    <div>
+      <div class="num"><b>6</b><span class="k">English</span></div>
+      <h2>Bilingual since age two. <em>Every customer, in English.</em></h2>
+      <div class="who">Northlands · IGCSE · IB</div>
+      <div class="story">
+        <p><b>100% of my customers</b> were English-speaking: virtual calls, on-site meetings, workshops and presentations.</p>
+        <p>I studied at Northlands, a bilingual school, from age 2, and hold the <b>IGCSE and the IB</b>.</p>
+      </div>
+    </div>
+    <div class="panel sand">
+      <div class="meter">
+        <div class="row"><span>Customer work in English</span><b>100%</b></div>
+        <div class="bar" role="img" aria-label="100 percent"></div>
+      </div>
+      <div class="modes"><span>Virtual calls</span><span>On-site meetings</span><span>AI workshops</span><span>Presentations</span></div>
+      <div class="creds">
+        <div><b>Age 2</b><span>bilingual school, Northlands</span></div>
+        <div><b>IGCSE</b><span>completed</span></div>
+        <div><b>IB</b><span>completed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <div class="k" style="color:var(--g300)">The practical details</div>
+    <h2 style="margin-top:12px">Ready when you are.</h2>
+    <div class="factgrid">
+      <div><span class="k">US visa</span><p>B1/B2</p><small>Valid until 2027 · renewing next month</small></div>
+      <div><span class="k">Based in</span><p>Buenos Aires</p><small>Argentina · GMT-3</small></div>
+      <div><span class="k">Availability</span><p>Immediately</p><small>No travel restrictions</small></div>
+      <div><span class="k">LinkedIn</span><p><a href="https://linkedin.com/in/JuanMart%C3%ADnBeinesFurcada" target="_blank" rel="noopener">View profile</a></p><small>linkedin.com/in/JuanMartínBeinesFurcada</small></div>
+    </div>
+    <div class="ctas">
+      <a class="btn" href="https://cv-juan-martin.vercel.app/solvd-fde-agentic/" target="_blank" rel="noopener">See my CV and live demo</a>
+      <button class="btn o" id="copy" type="button">Copy email</button>
+    </div>
+    <p class="foot">Juan Martín Beines Furcada · <span class="mail" id="mail">jbeinesfurcada@gmail.com</span> · +54 9 11 6433-6286</p>
+  </div>
+</section>
+
+<script>
+document.getElementById('copy').addEventListener('click', function(){
+  var b=this, t='jbeinesfurcada@gmail.com';
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy';}
+  try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';},sel);}catch(e){sel();}
+});
+</script>
+
+</body>
+</html>
